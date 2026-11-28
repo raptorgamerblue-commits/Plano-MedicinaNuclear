@@ -32,6 +32,7 @@
     --tracking-wider: 0.05em;
     --leading-tight: 1.25;
     --leading-relaxed: 1.625;
+    --radius-md: calc(var(--radius) * 0.8);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
@@ -548,6 +549,12 @@
   .rounded-2xl {
     border-radius: calc(var(--radius) * 1.8);
   }
+  .rounded-\[min\(var\(--radius-md\)\,10px\)\] {
+    border-radius: min(var(--radius-md), 10px);
+  }
+  .rounded-\[min\(var\(--radius-md\)\,12px\)\] {
+    border-radius: min(var(--radius-md), 12px);
+  }
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
@@ -946,6 +953,14 @@
   .accent-primary {
     accent-color: var(--primary);
   }
+  .shadow-\[0_-8px_30px_rgba\(38\,52\,62\,0\.12\)\] {
+    --tw-shadow: 0 -8px 30px var(--tw-shadow-color, rgba(38,52,62,0.12));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_1px_2px_rgba\(38\,52\,62\,0\.06\)\] {
+    --tw-shadow: 0 1px 2px var(--tw-shadow-color, rgba(38,52,62,0.06));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-sm {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -1169,6 +1184,9 @@
     }
     .lg\:grid-cols-\[310px_1fr\] {
       grid-template-columns: 310px 1fr;
+    }
+    .lg\:grid-cols-\[minmax\(0\,1fr\)_400px\] {
+      grid-template-columns: minmax(0,1fr) 400px;
     }
     .lg\:rounded-b-xl {
       border-bottom-right-radius: calc(var(--radius) * 1.4);
